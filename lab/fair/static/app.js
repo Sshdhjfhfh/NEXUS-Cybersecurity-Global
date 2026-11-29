@@ -14,6 +14,8 @@ function status(message, error = false) {
   byId('status').classList.toggle('error', error);
 }
 function buttons() {
+  byId('posture-baseline').disabled = busy || !currentState;
+  byId('posture-secured').disabled = busy || !currentState?.posture?.some((run) => !run.secured);
   byId('baseline').disabled = busy || !currentState;
   byId('evaluate').disabled = busy || !currentState;
   byId('secured').disabled = busy || !currentState?.runs.some((run) => !run.secured);
@@ -79,12 +81,13 @@ function render(state) {
   const history = byId('history');history.replaceChildren();
   if (!state.runs.length) history.textContent = 'Sin ejecuciones.';
   for (const run of [...state.runs].reverse()) history.append(element('p', `#${run.id} · ${when(run.at)} (Lima) · ${run.secured ? 'Después de corregir' : 'Antes de corregir'} · ${run.findings.length} hallazgos · ${run.detection.alerts.length} alertas · ${run.elapsed_ms} ms`));
+  renderPosture(state);
   buttons();
 }
 async function execute(mode) {
   if (busy) return;
   busy = true; buttons();
-  status(mode === 'evaluate' ? 'Comparando estrategias con el evaluador de NEXUS…' : mode === 'secured' ? 'Activando las correcciones del objetivo y repitiendo las peticiones…' : 'Realizando peticiones al objetivo y analizando sus eventos…');
+  status(mode.startsWith('posture-') ? 'Capturando y analizando las protecciones del portal propio…' : mode === 'evaluate' ? 'Comparando estrategias con el evaluador de NEXUS…' : mode === 'secured' ? 'Activando las correcciones del objetivo y repitiendo las peticiones…' : 'Realizando peticiones al objetivo y analizando sus eventos…');
   try {
     await request('/api/run', { method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode}) });
     render(await request('/api/state'));
@@ -98,3 +101,32 @@ byId('evaluate').addEventListener('click', () => execute('evaluate'));
 byId('print').addEventListener('click', () => window.print());
 for (const id of ['export-md','export-json']) byId(id).addEventListener('click', (event) => {if(byId(id).getAttribute('aria-disabled') === 'true')event.preventDefault();});
 request('/api/state').then((state) => {render(state);status('Laboratorio preparado. Empieza con «Evaluar aplicación».');}).catch((error) => {status('No se pudo conectar: ' + error.message, true);buttons();});
+
+const postureLabels = {
+  'cleartext':['Transporte sin cifrar','Usar HTTPS con un certificado válido.'],
+  'missing-hsts':['Falta la política HSTS','Definir una política HSTS adecuada.'],
+  'missing-csp':['Falta Content-Security-Policy','Definir una política de contenido restrictiva.'],
+  'missing-nosniff':['Falta protección de tipos MIME','Configurar X-Content-Type-Options: nosniff.'],
+  'cookie-flags':['Cookie sin atributos de protección','Configurar Secure, HttpOnly y SameSite.'],
+};
+function renderPosture(state) {
+  const runs=state.posture || [];
+  if (!runs.length) return;
+  const last=runs.at(-1), before=runs.findLast(r=>!r.secured), after=runs.findLast(r=>r.secured);
+  byId('posture-summary').textContent=`Última auditoría: ${last.findings.length} hallazgos. `+(before&&after?`Antes: ${before.findings.length}; después: ${after.findings.length}. `:'')+(last.tls_verified?'TLS verificado con certificado local.':'Transporte HTTP sin cifrado.');
+  const cards=byId('posture-findings');cards.replaceChildren();
+  if (!last.findings.length) cards.append(element('p','Las reglas de configuración comprobadas pasaron. Consulta las capturas para revisar qué cambió.','mint'));
+  for (const f of last.findings) {
+    const card=element('article',undefined,'panel');
+    const [title,fix]=postureLabels[f.rule]||[f.summary,f.recommendation];
+    card.append(element('h3',title),element('p',fix),element('small',`${f.cwe} · Evidencia ${f.evidence_id}`));cards.append(card);
+  }
+  const evidence=byId('posture-evidence');evidence.replaceChildren();
+  for (const run of [...runs].reverse()) {
+    const detail=element('details');detail.append(element('summary',`${when(run.at)} · ${run.secured?'Después':'Antes'} · ${run.findings.length} hallazgos · ${run.id}`));
+    detail.append(element('p',run.url),element('pre',run.capture),element('small','SHA-256: '+run.sha256,'digest'));evidence.append(detail);
+  }
+  for (const id of ['export-md','export-json']) {byId(id).classList.remove('disabled');byId(id).setAttribute('aria-disabled','false');}
+}
+byId('posture-baseline').addEventListener('click',()=>execute('posture-baseline'));
+byId('posture-secured').addEventListener('click',()=>execute('posture-secured'));

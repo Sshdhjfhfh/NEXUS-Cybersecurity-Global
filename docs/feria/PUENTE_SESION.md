@@ -18,7 +18,7 @@ Requiere las dependencias ya instaladas en este equipo: PostgreSQL en `~/.nexus-
 
 La base `nexus_review` está separada del entorno anterior para no reanudar sus tareas. PostgreSQL acepta solamente el socket Unix privado. Los datos, claves, cola y registros están bajo `build/review`, excluido de Git. Los servicios web y puente escuchan solamente en loopback. El primer acceso requiere que el propietario establezca su contraseña en la pantalla de configuración.
 
-## Configuración pendiente en el panel
+## Configuración del perfil en el panel
 
 Después de establecer la contraseña, crear un perfil LLM con formato `openai`, modelo `codex-session-relay`, URL `http://127.0.0.1:11435/v1` y streaming desactivado. La clave está en `build/review/relay/api.key`; no subirla al repositorio ni incluirla en capturas. Activar el perfil y comprobar un mensaje desde el chat antes de usarlo ante el jurado.
 
@@ -46,6 +46,10 @@ El test Nuclei se omite explícitamente si el ejecutable falta: un resultado SKI
 
 ## Antes de la presentación
 
-Pendiente: verificar el chat completo con el perfil activo, ensayar las acciones autorizadas desde la interfaz y revisar los textos comerciales de la web contra la evidencia disponible. Una prueba del laboratorio no demuestra auditoría universal de dominios. Para un dominio del jurado se necesita identificar el objetivo autorizado, rutas, intensidad y criterio de detención; no se ha probado ningún dominio público en esta entrega.
+El 28 de noviembre se verificó el chat completo con el perfil activo: el mensaje de la interfaz llegó a la cola, se respondió desde la conversación activa y la respuesta se mostró en la misma conversación de Nexus. Fue una consulta explicativa sin ejecución de herramientas. Aún falta validar ejecución de herramientas mediante el puente y revisar los textos comerciales de la web contra la evidencia disponible. Una prueba del laboratorio no demuestra auditoría universal de dominios. Para un dominio del jurado se necesita identificar el objetivo autorizado, rutas, intensidad y criterio de detención; no se ha probado ningún dominio público en esta entrega.
 
 Presentar el producto como prototipo de seguridad asistido por IA con comprobaciones locales reproducibles. Explicar que el modelo de razonamiento es externo y que NEXUS aporta la orquestación, herramientas, evidencias y controles implementados.
+
+## Ensayo de interfaz del 28 de noviembre
+
+Perfil local: Puente de sesión supervisada, formato openai, streaming desactivado. Se desactivaron los tres reintentos del perfil para evitar duplicar una solicitud supervisada. Conversación local 1: explicación de por qué permanecen dos alertas tras bloquear dos accesos indebidos. Solicitud `f7e5ededfcab4c609c07706bdabc030d`, respuesta entregada y visible en el panel. La clave y los registros privados no se incluyen en Git. El modelo interpreta la solicitud; este ensayo no acredita autonomía permanente ni ejecución ofensiva desde el chat.

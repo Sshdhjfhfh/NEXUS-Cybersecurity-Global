@@ -26,6 +26,7 @@ func main() {
 func run() error {
 	port := flag.Int("port", 8795, "Puerto de la consola local")
 	check := flag.Bool("self-check", false, "Comprobar el ciclo completo y emitir evidencias JSON")
+	archive := flag.String("archive-dir", "build/fair-evidence", "Directorio de respaldo de evidencias")
 	flag.Parse()
 	if flag.NArg() != 0 || *port < 1 || *port > 65535 {
 		return fmt.Errorf("puerto o argumentos no válidos")
@@ -35,9 +36,23 @@ func run() error {
 		return err
 	}
 	defer harness.Close()
+	if err := harness.EnableArchive(*archive); err != nil {
+		return err
+	}
 	if *check {
 		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 		defer cancel()
+		postureBefore, err := harness.AuditPosture(ctx, false)
+		if err != nil {
+			return err
+		}
+		postureAfter, err := harness.AuditPosture(ctx, true)
+		if err != nil {
+			return err
+		}
+		if len(postureBefore.Findings) != 4 || len(postureAfter.Findings) != 0 || !postureAfter.TLSVerified {
+			return fmt.Errorf("auditoría defensiva no verificada")
+		}
 		before, err := harness.Run(ctx, false)
 		if err != nil {
 			return err
@@ -52,6 +67,9 @@ func run() error {
 		}
 		if len(before.Findings) != 2 || len(after.Findings) != 0 || before.Metrics.FalseNegative != 0 || after.Metrics.FalseNegative != 0 || before.Metrics.FalsePositive != 0 || after.Metrics.FalsePositive != 0 || evaluation.Improvement.Decision != "promoted" || evaluation.Noisy.Active != "v1" {
 			return fmt.Errorf("la autocomprobación no cumple el contrato de demostración")
+		}
+		if err := harness.Archive(); err != nil {
+			return err
 		}
 		return json.NewEncoder(os.Stdout).Encode(harness.State())
 	}

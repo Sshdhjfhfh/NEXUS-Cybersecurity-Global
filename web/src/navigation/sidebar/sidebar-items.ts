@@ -79,6 +79,7 @@ export const sidebarItems: NavGroup[] = [
       { id: "chat", title: t("nav.chat"), url: "/chat", icon: MessageSquare },
       { id: "tasks", title: t("nav.tasks"), url: "/function/tasks", icon: Target },
       { id: "findings", title: t("ui.14311fa4669bfc01"), url: "/function/findings", icon: Bug },
+      { id: "demonstration", title: "Ofensiva y defensiva", url: "/function/demonstration", icon: ShieldCheck },
       { id: "traffic", title: t("nav.traffic"), url: "/function/traffic", icon: Activity },
       { id: "commands", title: t("ui.4b2a3c8ce619fffc"), url: "/function/commands", icon: Terminal },
       { id: "llm-records", title: t("ui.c4340f9f49791ffe"), url: "/function/llm-records", icon: Radio },

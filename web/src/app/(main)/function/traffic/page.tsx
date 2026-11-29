@@ -3,6 +3,7 @@
 import { t } from '@/lib/i18n';
 
 import * as React from "react";
+import { FairConsole } from "@/components/fair-console";
 
 import {
   ArrowDownWideNarrowIcon,
@@ -113,7 +114,7 @@ const SORT_STORAGE_KEY = "traffic-sort";
 // which the backend reads as either an exact code or an "Nxx" class band.
 const STATUS_BUCKETS = ["2xx", "3xx", "4xx", "5xx"];
 
-export default function TrafficPage() {
+function CapturedTrafficPage() {
   const [selectedFlows, setSelectedFlows] = React.useState<Set<string>>(() => new Set());
   const [linking, setLinking] = React.useState(false);
   const [page, setPage] = React.useState(0);
@@ -815,4 +816,8 @@ export default function TrafficPage() {
       </AlertDialog>
     </div>
   );
+}
+
+export default function TrafficPage() {
+  return <Tabs defaultValue="capture" className="space-y-4"><TabsList><TabsTrigger value="capture">Captura del proxy</TabsTrigger><TabsTrigger value="demonstration">Ofensiva y defensiva</TabsTrigger></TabsList><TabsContent value="capture"><CapturedTrafficPage /></TabsContent><TabsContent value="demonstration"><FairConsole /></TabsContent></Tabs>;
 }

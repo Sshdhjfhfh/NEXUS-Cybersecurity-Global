@@ -93,6 +93,8 @@ def main():
         command([PG / 'bin/createdb', '-h', pgsocket, '-p', '55433', '-U', 'nexus', 'nexus_review'], env=env)
     env['NEXUS_PG_DSN'] = f'postgresql://nexus@/nexus_review?host={pgsocket}&port=55433&sslmode=disable'
     env['NEXUS_CONFIG'] = str(STATE / 'config.json')
+    env['NEXUS_FAIR_DEMO'] = '1'
+    env['NEXUS_FAIR_ARCHIVE_DIR'] = str(STATE / 'fair-evidence')
     env['NEXUS_KEY_DIR'] = str(STATE / 'keys')
     env['NEXUS_SKILL_DIR'] = str(STATE / 'skills')
     if not health('http://127.0.0.1:8790/api/health'):

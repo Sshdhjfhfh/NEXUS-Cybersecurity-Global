@@ -74,13 +74,16 @@ type Evaluation struct {
 }
 
 type State struct {
-	Runs       []Run       `json:"runs"`
-	Evaluation *Evaluation `json:"evaluation"`
-	Target     string      `json:"target"`
-	Secured    bool        `json:"secured"`
+	Posture    []PostureRun `json:"posture"`
+	Runs       []Run        `json:"runs"`
+	Evaluation *Evaluation  `json:"evaluation"`
+	Target     string       `json:"target"`
+	Secured    bool         `json:"secured"`
 }
 
 type Harness struct {
+	archiveDir string
+	posture    []PostureRun
 	mu         sync.Mutex
 	server     *http.Server
 	base       string
@@ -299,7 +302,7 @@ func (h *Harness) State() State {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	// Copy through JSON: callers cannot mutate evidence owned by the harness.
-	raw, _ := json.Marshal(State{Runs: h.runs, Evaluation: h.evaluation, Target: h.base, Secured: h.secured.Load()})
+	raw, _ := json.Marshal(State{Posture: h.posture, Runs: h.runs, Evaluation: h.evaluation, Target: h.base, Secured: h.secured.Load()})
 	var state State
 	json.Unmarshal(raw, &state)
 	return state

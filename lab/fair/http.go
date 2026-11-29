@@ -87,6 +87,10 @@ func (h *Harness) Handler(host string) (http.Handler, error) {
 			var result any
 			var runErr error
 			switch command.Mode {
+			case "posture-baseline":
+				result, runErr = h.AuditPosture(r.Context(), false)
+			case "posture-secured":
+				result, runErr = h.AuditPosture(r.Context(), true)
 			case "baseline":
 				result, runErr = h.Run(r.Context(), false)
 			case "secured":
@@ -101,10 +105,14 @@ func (h *Harness) Handler(host string) (http.Handler, error) {
 				http.Error(w, "No se completó la comprobación: "+runErr.Error(), 500)
 				return
 			}
+			if err := h.Archive(); err != nil {
+				http.Error(w, "La prueba terminó, pero no se pudo guardar el respaldo local. Exporta las evidencias antes de cerrar.", 500)
+				return
+			}
 			writeJSON(w, result)
 		case r.Method == "GET" && r.URL.Path == "/api/report.json":
 			state := h.State()
-			if len(state.Runs) == 0 {
+			if len(state.Runs) == 0 && len(state.Posture) == 0 {
 				http.Error(w, "Ejecuta una prueba antes de exportar", 409)
 				return
 			}
@@ -112,7 +120,7 @@ func (h *Harness) Handler(host string) (http.Handler, error) {
 			writeJSON(w, state)
 		case r.Method == "GET" && r.URL.Path == "/api/report.md":
 			state := h.State()
-			if len(state.Runs) == 0 {
+			if len(state.Runs) == 0 && len(state.Posture) == 0 {
 				http.Error(w, "Ejecuta una prueba antes de exportar", 409)
 				return
 			}
@@ -158,5 +166,13 @@ func Markdown(state State) string {
 		fmt.Fprintf(&out, "## Experimento separado de evaluación de reglas\n\nCasos reservados: %d. Aciertos iniciales: %d. Aciertos candidatos: %d. Decisión: %s. Candidato con falsas alarmas: %s (estrategia conservada: %s).\n\n%s\n\n", e.Improvement.Holdout.Cases, e.Improvement.Holdout.BaselinePassed, e.Improvement.Holdout.CandidatePassed, e.Improvement.Decision, e.Noisy.Decision, e.Noisy.Active, e.Limitation)
 	}
 	out.WriteString("## Límites y atribución\n\nEsta ejecución demuestra dos fallos deliberados y dos reglas específicas del escenario. No demuestra cobertura universal, detección de zero-days, precisión en producción ni autonomía de un modelo de IA. La corrección conmuta una configuración preimplementada del objetivo ficticio; no modifica aplicaciones de clientes. Los resultados se conservan en memoria durante la sesión y deben exportarse.\n\nNEXUS es un proyecto derivado: consultar CREDITS.md para ARTEX y norma, y LICENSE. Este módulo reutiliza Sigma/telemetría, detectbench y evolve de NEXUS; la consola, el objetivo y las pruebas de feria están en lab/fair.\n")
+	for _, p := range state.Posture {
+		fmt.Fprintf(&out, "\n## Auditoría defensiva %s\n\nFecha UTC: %s. Configuración corregida: %t. URL capturada: `%s`. TLS verificado con certificado local: %t. Hallazgos: %d.\n\n", p.ID, p.At.Format(time.RFC3339), p.Secured, p.URL, p.TLSVerified, len(p.Findings))
+		for _, f := range p.Findings {
+			fmt.Fprintf(&out, "- %s (%s, %s). Evidencia: %s. %s\n", f.Rule, f.Severity, f.CWE, f.EvidenceID, f.Recommendation)
+		}
+		fmt.Fprintf(&out, "\nSHA-256 de la captura: `%s`\n\n````http\n%s\n````\n\n", p.SHA256, p.Capture)
+	}
+	out.WriteString("\nLa auditoría defensiva captura un GET de un portal propio efímero y analiza pasivamente la respuesta con SENTINEL. El antes usa HTTP y el después HTTPS con certificado de laboratorio verificado por el cliente local. No instala certificados ni evalúa certificados públicos; la IP lógica de análisis representa el escenario, no un destino de red. El resultado solo cubre las reglas de configuración implementadas, no la solidez de CSP/HSTS ni la seguridad completa de una aplicación.\n")
 	return out.String()
 }

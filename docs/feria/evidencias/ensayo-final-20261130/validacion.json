@@ -13,7 +13,9 @@
   ],
   "downloads": "JSON y Markdown guardados por Edge y verificados en disco",
   "ui": "Navegación, severidades, evidencias, repetición, informe, vista móvil y chat supervisado comprobados",
-  "video": "Grabación real del recorrido del 30 de noviembre, 81.8 segundos, sin audio. MP4 decodificado completo sin errores y fotograma revisado visualmente.",
+  "video": "Grabación real de 81.8 segundos con narración sintética en español añadida después. Pista visual idéntica al original, verificada por SHA-256. MP4 completo decodificado sin errores.",
   "final_rehearsal_date_local": "2026-11-30",
-  "video_file": "nexus-demostracion-20261130.mp4"
+  "video_file": "nexus-demostracion-narrada-es.mp4",
+  "video_original_file": "nexus-demostracion-20261130.mp4",
+  "narration_validation": "validacion-narracion.json"
 }

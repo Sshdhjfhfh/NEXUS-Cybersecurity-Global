@@ -1,0 +1,17 @@
+{
+  "duration_seconds": 81.8,
+  "language": "es-PE",
+  "synthetic_voice": true,
+  "video_stream_preserved": true,
+  "video_stream_hash": "SHA256=544e14d54245cb2be9d76e56a60bbe2c8fded393a9070de4001e5b739c7a79d3",
+  "full_decode": "passed",
+  "audio_levels_db": {
+    "mean_volume": -17.2,
+    "max_volume": -1.4
+  },
+  "narration_segments": 7,
+  "subtitle_cues": 15,
+  "source_sha256": "a649dd6c11f3e1eb471c2798c0baf138383be9e1a1e6fa731bc0eb86866e744f",
+  "output_sha256": "9341e3a3a5914b6bd4ff4f6f8afa101eeafb775a99c98124a624bd171c3e1417",
+  "scope": "Ensayo local real con datos ficticios; narración agregada posteriormente."
+}

@@ -1,0 +1,23 @@
+NEXUS - Narración del ensayo local
+Voz sintética: español de Perú (Alex).
+
+00:00:00,600 - 00:00:08,880
+Nexus integra pruebas ofensivas y defensivas. Este laboratorio usa solicitudes reales, datos ficticios y fallos preparados.
+
+00:00:09,200 - 00:00:18,800
+La prueba ofensiva confirma dos hallazgos de severidad alta: un archivo de configuración expuesto y el acceso a un registro de otro usuario.
+
+00:00:20,400 - 00:00:27,680
+La defensa detecta los intentos y genera alertas. Una alerta no confirma un acceso exitoso.
+
+00:00:28,000 - 00:00:40,180
+La auditoría de configuración encuentra cuatro hallazgos: dos de severidad media y dos de severidad baja. Revisa el cifrado, las cookies y las cabeceras de seguridad.
+
+00:00:40,500 - 00:00:51,480
+Activamos los controles ya implementados en el laboratorio y verificamos de nuevo. Los cuatro hallazgos de configuración dejan de aparecer en estas comprobaciones.
+
+00:00:51,900 - 00:01:07,404
+Repetimos la prueba ofensiva. Ambos accesos quedan bloqueados con respuestas cuatrocientos cuatro y cuatrocientos tres. Los controles normales siguen funcionando, y la defensa conserva las alertas de intento.
+
+00:01:08,800 - 00:01:20,780
+El informe reúne diez evidencias. Nexus permite revisar las pruebas, la detección y las correcciones desde una misma interfaz. El resultado corresponde al laboratorio.

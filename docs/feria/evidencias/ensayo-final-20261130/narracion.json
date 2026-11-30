@@ -1,0 +1,63 @@
+{
+  "voice": "es-PE-AlexNeural",
+  "synthetic_voice": true,
+  "language": "es-PE",
+  "segments": [
+    {
+      "start": 0.6,
+      "end": 9.0,
+      "text": "Nexus integra pruebas ofensivas y defensivas. Este laboratorio usa solicitudes reales, datos ficticios y fallos preparados.",
+      "source_duration": 10.344,
+      "tempo": 1.249275,
+      "actual_end": 8.88
+    },
+    {
+      "start": 9.2,
+      "end": 20.2,
+      "text": "La prueba ofensiva confirma dos hallazgos de severidad alta: un archivo de configuración expuesto y el acceso a un registro de otro usuario.",
+      "source_duration": 9.6,
+      "tempo": 1.0,
+      "actual_end": 18.8
+    },
+    {
+      "start": 20.4,
+      "end": 27.8,
+      "text": "La defensa detecta los intentos y genera alertas. Una alerta no confirma un acceso exitoso.",
+      "source_duration": 7.992,
+      "tempo": 1.097802,
+      "actual_end": 27.68
+    },
+    {
+      "start": 28.0,
+      "end": 40.3,
+      "text": "La auditoría de configuración encuentra cuatro hallazgos: dos de severidad media y dos de severidad baja. Revisa el cifrado, las cookies y las cabeceras de seguridad.",
+      "source_duration": 12.192,
+      "tempo": 1.000985,
+      "actual_end": 40.18
+    },
+    {
+      "start": 40.5,
+      "end": 51.6,
+      "text": "Activamos los controles ya implementados en el laboratorio y verificamos de nuevo. Los cuatro hallazgos de configuración dejan de aparecer en estas comprobaciones.",
+      "source_duration": 11.52,
+      "tempo": 1.04918,
+      "actual_end": 51.48
+    },
+    {
+      "start": 51.9,
+      "end": 68.5,
+      "text": "Repetimos la prueba ofensiva. Ambos accesos quedan bloqueados con respuestas cuatrocientos cuatro y cuatrocientos tres. Los controles normales siguen funcionando, y la defensa conserva las alertas de intento.",
+      "source_duration": 15.504,
+      "tempo": 1.0,
+      "actual_end": 67.404
+    },
+    {
+      "start": 68.8,
+      "end": 80.9,
+      "text": "El informe reúne diez evidencias. Nexus permite revisar las pruebas, la detección y las correcciones desde una misma interfaz. El resultado corresponde al laboratorio.",
+      "source_duration": 13.536,
+      "tempo": 1.129883,
+      "actual_end": 80.78
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+1
+00:00:00,680 --> 00:00:03,870
+Nexus integra pruebas ofensivas y defensivas.
+
+2
+00:00:03,830 --> 00:00:08,822
+Este laboratorio usa solicitudes reales, datos ficticios y fallos
+preparados.
+
+3
+00:00:09,300 --> 00:00:18,788
+La prueba ofensiva confirma dos hallazgos de severidad alta: un
+archivo de configuración expuesto y el acceso a un registro de otro
+usuario.
+
+4
+00:00:20,491 --> 00:00:24,270
+La defensa detecta los intentos y genera alertas.
+
+5
+00:00:24,224 --> 00:00:27,628
+Una alerta no confirma un acceso exitoso.
+
+6
+00:00:28,100 --> 00:00:35,298
+La auditoría de configuración encuentra cuatro hallazgos: dos de
+severidad media y dos de severidad baja.
+
+7
+00:00:35,248 --> 00:00:40,121
+Revisa el cifrado, las cookies y las cabeceras de seguridad.
+
+8
+00:00:40,595 --> 00:00:46,181
+Activamos los controles ya implementados en el laboratorio y
+verificamos de nuevo.
+
+9
+00:00:46,133 --> 00:00:51,417
+Los cuatro hallazgos de configuración dejan de aparecer en estas
+comprobaciones.
+
+10
+00:00:52,000 --> 00:00:54,803
+Repetimos la prueba ofensiva.
+
+11
+00:00:54,753 --> 00:01:00,854
+Ambos accesos quedan bloqueados con respuestas cuatrocientos cuatro
+y cuatrocientos tres.
+
+12
+00:01:00,854 --> 00:01:07,335
+Los controles normales siguen funcionando, y la defensa conserva las
+alertas de intento.
+
+13
+00:01:08,889 --> 00:01:11,742
+El informe reúne diez evidencias.
+
+14
+00:01:11,698 --> 00:01:17,735
+Nexus permite revisar las pruebas, la detección y las correcciones
+desde una misma interfaz.
+
+15
+00:01:17,735 --> 00:01:20,729
+El resultado corresponde al laboratorio.

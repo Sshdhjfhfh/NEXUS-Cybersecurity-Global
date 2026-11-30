@@ -1,0 +1,33 @@
+NEXUS_REAL - Banner de Innova-Sys 2026
+
+PDF de una página a tamaño real: 90 x 120 cm, vertical (3:4).
+Texto vectorial con Arial incorporada, logos oficiales sin deformar,
+dos columnas, margen exterior y separación de 2.5 cm.
+
+Curso, ciclo y sección confirmados por el autor:
+Ingeniería de Software, VI ciclo, sección A.
+Autor y asesor tomados de la ficha de inscripción.
+
+IMPRESIÓN: lona tipo banner, tamaño real 100 %, sin ajustar a A4.
+Verificar primero que el stand admita 90 x 120 cm.
+El archivo no incluye sangrado; si la imprenta necesita sangrado o
+refuerzo/ojales, solicitar sus medidas antes de modificar el PDF.
+La captura mantiene todos sus píxeles originales y su proporción.
+Los textos y las cifras principales se presentan como elementos vectoriales.
+
+ALCANCE: los datos son de ensayos locales reales sobre fallos deliberados
+y registros ficticios. No se representa una integración con yapez.net
+ni autonomía empresarial. IA: puente supervisado.
+
+FUENTES:
+- Guía del póster Innova-Sys 2026 entregada por el usuario.
+- Ficha NEXUS_REAL_Anexos_Innova-Sys (2).pdf: título, autor, asesor, categoría.
+- Evidencias NEXUS del 30/11/2026: informes, JSON y captura original.
+- Logo UNH: https://www.unh.edu.pe/wp-content/uploads/2024/12/Logo-UNH-color.png
+- Logo EPIS: https://sistemas.unh.edu.pe/images/logo-sistemas.png
+- Enlace QR: rama de feria del repositorio, HTTP 200 comprobado el 30/11/2026.
+
+EDICIÓN: contenido.json contiene los datos de encabezado. El generador
+build_nexus_banner.py contiene texto, posiciones y estilos del diseño.
+Las imágenes se encuentran en assets. No se incluyen documentos de
+identidad, códigos de estudiante, teléfonos ni correos personales.

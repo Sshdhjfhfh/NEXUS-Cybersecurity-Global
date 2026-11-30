@@ -1,0 +1,122 @@
+UNIVERSIDAD NACIONAL DE HUANCAVELICA
+ FACULTAD DE INGENIERÍA ELECTRÓNICA - SISTEMAS
+ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS
+FERIA DE INNOVACIÓN, TECNOLOGÍA SISTÉMICA Y RAMAS AFINES · INNOVA-SYS 2026
+NEXUS_REAL
+Plataforma Inteligente de Ciberseguridad para la
+ Auditoría Continua, Supervisión y Protección
+ Defensiva de Organizaciones
+AUTOR
+Saúl Huaman Prejo
+DOCENTE ASESOR
+Mg. Ing. Gilmer S. Matos Vila
+ASIGNATURA
+Ingeniería de Software
+CICLO
+VI
+SECCIÓN
+A
+CATEGORÍA C · INGENIERÍA DE SOFTWARE
+01
+PLANTEAMIENTO DEL PROBLEMA
+En una aplicación web, los accesos sin autorización y los archivos expuestos
+pueden revelar información. El laboratorio de NEXUS reprodujo ambos fallos y
+cuatro debilidades de configuración [2]. Para responsables de seguridad de
+organizaciones, el reto es reunir la prueba, la detección y la verificación de
+controles en un recorrido comprensible, conservando evidencias que permitan
+revisar lo ocurrido y el resultado de cada corrección.
+02
+OBJETIVOS
+General. Desarrollar y validar un prototipo web que integre comprobaciones
+ofensivas controladas, análisis defensivo y evidencia verificable en un laboratorio
+autorizado.
+ 01 · Integrar las pruebas y la detección en una consola en español.
+02 · Clasificar los hallazgos y vincularlos con respuestas capturadas.
+03 · Verificar los controles repitiendo las mismas comprobaciones.
+03
+JUSTIFICACIÓN Y ALCANCE
+Utilidad. Facilitar la revisión técnica: relacionar cada hallazgo con su severidad,
+evidencia y resultado posterior a la corrección.
+Implementado. Consola web, prueba de accesos, reglas de detección, análisis de
+configuración HTTP/TLS, exportación de evidencia y chat con IA supervisado.
+Alcance validado. Aplicaciones locales propias, datos ficticios y fallos deliberados.
+Los botones activan controles ya implementados en el laboratorio; no corrigen
+sistemas de clientes.
+04
+METODOLOGÍA Y DESARROLLO
+Desarrollo incremental: delimitar el escenario, integrar los módulos, implementar la
+consola y ensayar el recorrido completo en navegador [1], [2].
+USUARIO · Consola web en español
+RED · Comprobar
+4 GET por ejecución.
+Dos controles normales
+y dos pruebas de acceso.
+BLUE · Analizar
+Sigma: eventos e intentos.
+SENTINEL: configuración
+HTTP, TLS y cookies.
+EVIDENCIA · Respuestas, severidad y huellas SHA-256
+ Informe descargable y contraste de antes / después
+APLICAR CONTROLES Y REPETIR
+Configuración preimplementada del objetivo local
+Figura 1. Flujo propio del prototipo. El operador inicia cada etapa; las pruebas se ejecutan sobre objetivos locales
+fijados por el servidor.
+IA supervisada. Un puente con el asistente permite explicar evidencias. La respuesta se
+contrasta con las capturas; no se acredita autonomía empresarial.
+Base técnica: Go, Next.js y PostgreSQL. Proyecto derivado de ARTEX y norma; atribuciones y
+licencia AGPL-3.0 declaradas en el repositorio [1].
+05
+RESULTADOS Y DEMOSTRACIÓN
+Ensayo local del 30/11/2026: dos ejecuciones de cuatro GET y dos capturas de
+configuración. Diez respuestas con evidencia [2].
+ACCESOS INDEBIDOS
+2 → 0
+Confirmados · antes / después
+HALLAZGOS DE CONFIGURACIÓN
+4 → 0
+Reglas evaluadas · antes / después
+Tabla 1. Hallazgos por severidad y resultado del ensayo.
+Hallazgo / comprobación
+Severidad
+Antes
+Después
+Archivo de configuración expuesto
+Alta
+1
+0
+Acceso a registro de otro usuario
+Alta
+1
+0
+HTTP sin cifrado / cookies débiles
+Media
+2
+0
+Ausencia de CSP / nosniff
+Baja
+2
+0
+Severidad asignada por las reglas del escenario; no es una puntuación CVSS. Conteos por ejecución. Dos
+controles normales conservaron HTTP 200.
+La detección continúa: 2 alertas de intento antes y 2 después. Tras activar los
+controles, las respuestas 404 y 403 impiden los dos accesos evaluados.
+Figura 2. Captura real del ensayo: accesos bloqueados y respuestas conservadas. El repositorio contiene la
+imagen completa, las diez evidencias y el video.
+06
+APORTES Y CONCLUSIONES
+Aportes. Consola Red/Blue integrada; evidencia vinculada a cada hallazgo;
+comparación repetible y exportación [1], [2].
+Conclusiones. Se bloquearon los dos accesos y desaparecieron los cuatro hallazgos
+evaluados. La detección mantuvo las alertas de intento [2].
+Límite: alcance local; no demuestra seguridad completa ni autonomía empresarial.
+07
+REFERENCIAS
+[1] NEXUS_REAL, Código del prototipo, CREDITS.md y LICENSE, rama de feria, 2026. Incluye atribuciones a ARTEX y
+norma.
+[2] NEXUS_REAL, Ensayo local del 30 de noviembre de 2026, informe, JSON, capturas y video. Carpeta
+docs/feria/evidencias/ensayo-final-20261130. Acceso mediante QR.
+COMPROBAR · DETECTAR · VERIFICAR
+INNOVA-SYS 2026  |  EPIS - UNH  |  1 de diciembre de 2026
+Prototipo de laboratorio con datos ficticios y solicitudes HTTP reales.
+CÓDIGO + EVIDENCIAS
+Capturas, informe y ensayo en video

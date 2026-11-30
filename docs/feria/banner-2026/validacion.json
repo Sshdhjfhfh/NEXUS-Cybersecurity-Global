@@ -1,0 +1,205 @@
+{
+  "page_count": 1,
+  "width_cm": 90,
+  "height_cm": 120,
+  "body_font_pt": 30,
+  "outer_margin_cm": 2.5,
+  "column_gap_cm": 2.5,
+  "source_capture_sha256": "f4789da3367772b586d5b0bda4d490da0782e646ed9989eff3c9ec685e3581f4",
+  "qr_url": "https://github.com/Sshdhjfhfh/NEXUS-Cybersecurity-Global/tree/feria/nexus-demostracion-20261125",
+  "qr_http_status": 200,
+  "pending": [],
+  "layout_checks": [
+    {
+      "text_start": "En una aplicación web, los accesos sin autorización y los ar",
+      "x": 101.9,
+      "y": 867,
+      "width": 1107.3,
+      "height": 240,
+      "font_pt": 30
+    },
+    {
+      "text_start": "<b>General.</b> Desarrollar y validar un prototipo web que i",
+      "x": 101.9,
+      "y": 1247,
+      "width": 1107.3,
+      "height": 123,
+      "font_pt": 30
+    },
+    {
+      "text_start": "<b>01 · Integrar</b> las pruebas y la detección en una conso",
+      "x": 129.9,
+      "y": 1394,
+      "width": 1079.3,
+      "height": 41,
+      "font_pt": 30
+    },
+    {
+      "text_start": "<b>02 · Clasificar</b> los hallazgos y vincularlos con respu",
+      "x": 129.9,
+      "y": 1449,
+      "width": 1079.3,
+      "height": 41,
+      "font_pt": 30
+    },
+    {
+      "text_start": "<b>03 · Verificar</b> los controles repitiendo las mismas co",
+      "x": 129.9,
+      "y": 1504,
+      "width": 1079.3,
+      "height": 41,
+      "font_pt": 30
+    },
+    {
+      "text_start": "<b>Utilidad.</b> Facilitar la revisión técnica: relacionar c",
+      "x": 101.9,
+      "y": 1698,
+      "width": 1107.3,
+      "height": 82,
+      "font_pt": 30
+    },
+    {
+      "text_start": "<b>Implementado.</b> Consola web, prueba de accesos, reglas ",
+      "x": 101.9,
+      "y": 1802,
+      "width": 1107.3,
+      "height": 82,
+      "font_pt": 30
+    },
+    {
+      "text_start": "<b>Alcance validado.</b> Aplicaciones locales propias, datos",
+      "x": 101.9,
+      "y": 1906,
+      "width": 1107.3,
+      "height": 117,
+      "font_pt": 29
+    },
+    {
+      "text_start": "Desarrollo incremental: delimitar el escenario, integrar los",
+      "x": 101.9,
+      "y": 2201,
+      "width": 1107.3,
+      "height": 82,
+      "font_pt": 30
+    },
+    {
+      "text_start": "4 GET por ejecución.<br/>Dos controles normales<br/>y dos pr",
+      "x": 125.9,
+      "y": 2484,
+      "width": 484.6,
+      "height": 81,
+      "font_pt": 25
+    },
+    {
+      "text_start": "Sigma: eventos e intentos.<br/>SENTINEL: configuración<br/>H",
+      "x": 700.5,
+      "y": 2484,
+      "width": 484.6,
+      "height": 81,
+      "font_pt": 25
+    },
+    {
+      "text_start": "Figura 1. Flujo propio del prototipo. El operador inicia cad",
+      "x": 101.9,
+      "y": 2876,
+      "width": 1107.3,
+      "height": 58,
+      "font_pt": 22
+    },
+    {
+      "text_start": "<b>IA supervisada.</b> Un puente con el asistente permite ex",
+      "x": 101.9,
+      "y": 2959,
+      "width": 1107.3,
+      "height": 76,
+      "font_pt": 28
+    },
+    {
+      "text_start": "<b>Base técnica:</b> Go, Next.js y PostgreSQL. Proyecto deri",
+      "x": 101.9,
+      "y": 3055,
+      "width": 1107.3,
+      "height": 70,
+      "font_pt": 26
+    },
+    {
+      "text_start": "Ensayo local del 30/11/2026: dos ejecuciones de cuatro GET y",
+      "x": 1342.0,
+      "y": 867,
+      "width": 1107.3,
+      "height": 78,
+      "font_pt": 29
+    },
+    {
+      "text_start": "Severidad asignada por las reglas del escenario; no es una p",
+      "x": 1342.0,
+      "y": 1496,
+      "width": 1107.3,
+      "height": 62,
+      "font_pt": 23
+    },
+    {
+      "text_start": "<b>La detección continúa:</b> 2 alertas de intento antes y 2",
+      "x": 1364.0,
+      "y": 1596,
+      "width": 1063.3,
+      "height": 72,
+      "font_pt": 28
+    },
+    {
+      "text_start": "Figura 2. Captura real del ensayo: accesos bloqueados y resp",
+      "x": 1342.0,
+      "y": 2451,
+      "width": 1107.3,
+      "height": 58,
+      "font_pt": 22
+    },
+    {
+      "text_start": "<b>Aportes.</b> Consola Red/Blue integrada; evidencia vincul",
+      "x": 1342.0,
+      "y": 2660,
+      "width": 1107.3,
+      "height": 72,
+      "font_pt": 28
+    },
+    {
+      "text_start": "<b>Conclusiones.</b> Se bloquearon los dos accesos y desapar",
+      "x": 1342.0,
+      "y": 2750,
+      "width": 1107.3,
+      "height": 72,
+      "font_pt": 28
+    },
+    {
+      "text_start": "<b>Límite:</b> alcance local; no demuestra seguridad complet",
+      "x": 1342.0,
+      "y": 2839,
+      "width": 1107.3,
+      "height": 35,
+      "font_pt": 26
+    },
+    {
+      "text_start": "[1] NEXUS_REAL, <i>Código del prototipo, CREDITS.md y LICENS",
+      "x": 1342.0,
+      "y": 3033,
+      "width": 1107.3,
+      "height": 48,
+      "font_pt": 20
+    },
+    {
+      "text_start": "[2] NEXUS_REAL, <i>Ensayo local del 30 de noviembre de 2026<",
+      "x": 1342.0,
+      "y": 3087,
+      "width": 1107.3,
+      "height": 48,
+      "font_pt": 20
+    }
+  ],
+  "qr_decoded_from_final_render": true,
+  "visual_review": "Página final revisada: sección A, textos, diagrama, tabla, captura original y QR.",
+  "fonts_embedded": [
+    "/AAAAAA+Arial-BoldMT",
+    "/AAAAAA+ArialMT"
+  ],
+  "generator_test": "Generado también desde la copia autocontenida del paquete."
+}

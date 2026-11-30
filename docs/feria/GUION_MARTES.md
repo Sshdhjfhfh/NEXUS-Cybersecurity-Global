@@ -34,7 +34,7 @@ El chat del panel tiene un puente supervisado con una consulta real verificada. 
 
 Cada acción completada guarda `evidence.json` y `report.md` en una carpeta nueva bajo `build/review/fair-evidence` para la web principal o `build/fair-evidence` para el respaldo independiente. La vista muestra las últimas 20 ejecuciones de la sesión; los respaldos de sesiones anteriores no se sobreescriben. Si un guardado falla, la interfaz lo avisa. No borrar esa carpeta antes de presentar.
 
-El paquete incluye una autocomprobación y un informe de un ensayo previo identificados como respaldo. Un informe previo no sustituye una ejecución en vivo: presentarlo explícitamente como evidencia del ensayo si se necesita usarlo. Grabar un video del ensayo completo antes del martes sigue pendiente; no se ha creado un video automáticamente.
+El paquete incluye una autocomprobación y un informe de un ensayo previo identificados como respaldo. Un informe previo no sustituye una ejecución en vivo: presentarlo explícitamente como evidencia del ensayo si se necesita usarlo. El 30 de noviembre se grabó y verificó un video del recorrido en navegador, disponible con capturas e informes en [la entrega final](evidencias/ensayo-final-20261130/LEEME.md). Es un respaldo de ensayo, sin audio; no debe presentarse como una ejecución en vivo.
 
 ## Criterio de preparación
 

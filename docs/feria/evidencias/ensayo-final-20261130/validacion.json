@@ -1,0 +1,19 @@
+{
+  "date_local": "2026-11-29",
+  "validated_on": "2026-11-30",
+  "scope": "Laboratorio local con datos ficticios. La integración de yapez.net y la autonomía empresarial no están acreditadas por este ensayo.",
+  "captures_sha256_verified": 20,
+  "active_findings": [
+    2,
+    0
+  ],
+  "posture_findings": [
+    4,
+    0
+  ],
+  "downloads": "JSON y Markdown guardados por Edge y verificados en disco",
+  "ui": "Navegación, severidades, evidencias, repetición, informe, vista móvil y chat supervisado comprobados",
+  "video": "Grabación real del recorrido del 30 de noviembre, 81.8 segundos, sin audio. MP4 decodificado completo sin errores y fotograma revisado visualmente.",
+  "final_rehearsal_date_local": "2026-11-30",
+  "video_file": "nexus-demostracion-20261130.mp4"
+}

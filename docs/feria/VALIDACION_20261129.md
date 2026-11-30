@@ -1,5 +1,7 @@
 # Ensayo integrado — 29 de noviembre de 2026
 
+**Cierre del 30 de noviembre:** se completaron la revisión visual de severidades, las descargas reales, las capturas y el video de respaldo. Ver [entrega final](evidencias/ensayo-final-20261130/LEEME.md). Los pendientes descritos más abajo conservan el estado histórico de cada revisión.
+
 Se ejecutaron las cinco acciones desde la web autenticada de NEXUS en `/function/traffic`, pestaña **Ofensiva y defensiva**, usando el backend real. La ruta `/function/demonstration` mostró el mismo historial al navegar y permitió abrir el informe en pantalla.
 
 | Comprobación | Resultado observado |

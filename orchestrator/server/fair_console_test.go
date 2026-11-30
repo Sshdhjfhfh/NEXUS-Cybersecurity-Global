@@ -64,6 +64,23 @@ func TestFairConsoleAuthenticatedCycle(t *testing.T) {
 	if len(report.State.Runs) != 2 || len(report.State.Posture) != 2 || len(report.State.Runs[0].Findings) != 2 || len(report.State.Runs[1].Findings) != 0 || len(report.State.Posture[0].Findings) != 4 || !report.State.Posture[1].TLSVerified {
 		t.Fatal("cycle not verified")
 	}
+	for _, finding := range report.State.Runs[0].Findings {
+		if finding.Severity != "alta" {
+			t.Fatalf("unexpected active severity: %s", finding.Severity)
+		}
+		linked := false
+		for _, observation := range report.State.Runs[0].Observations {
+			if observation.ID == finding.EvidenceID && observation.Succeeded && observation.Status == 200 {
+				linked = true
+			}
+		}
+		if !linked {
+			t.Fatalf("finding without successful response evidence: %s", finding.ID)
+		}
+		if !strings.Contains(report.Markdown, finding.EvidenceID) {
+			t.Fatal("report lost finding evidence")
+		}
+	}
 	if !strings.Contains(report.Markdown, report.State.Posture[1].SHA256) {
 		t.Fatal("report missing evidence")
 	}

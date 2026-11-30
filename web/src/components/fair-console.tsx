@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { http } from "@/lib/api";
+import { latestComparison, severityCounts, severityLabel } from "@/lib/fair-results";
 import { MOCK } from "@/lib/mock/enabled";
 
 type Observation = {
@@ -95,6 +96,42 @@ function Capture({ content, digest }: { content: string; digest: string }) {
   );
 }
 
+function SeverityBadge({ value }: { value: string }) {
+  const label = severityLabel(value);
+  const colors: Record<string, string> = {
+    Crítica: "border-red-700 bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200",
+    Alta: "border-red-500 bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-200",
+    Media: "border-amber-500 bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200",
+    Baja: "border-sky-500 bg-sky-50 text-sky-900 dark:bg-sky-950 dark:text-sky-200",
+  };
+  return (
+    <Badge variant="outline" className={`ml-2 ${colors[label] ?? ""}`}>
+      Severidad {label.toLowerCase()}
+    </Badge>
+  );
+}
+
+function SeveritySummary({ findings }: { findings: { severity: string }[] }) {
+  const counts = severityCounts(findings);
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap gap-2">
+        {Object.entries(counts)
+          .filter(([label, count]) => count > 0 || ["Alta", "Media", "Baja"].includes(label))
+          .map(([label, count]) => (
+            <Badge key={label} variant="outline">
+              {label}: {count}
+            </Badge>
+          ))}
+      </div>
+      <p className="text-muted-foreground text-xs">
+        Severidad asignada por las reglas de esta prueba; no es una puntuación CVSS ni una evaluación completa del
+        riesgo empresarial.
+      </p>
+    </div>
+  );
+}
+
 export function FairConsole() {
   const [data, setData] = useState<Envelope | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -122,12 +159,10 @@ export function FairConsole() {
   const state = data?.state;
   const runs = state?.runs ?? [];
   const posture = state?.posture ?? [];
-  const last = runs.at(-1);
-  const before = runs.findLast((r) => !r.secured);
-  const after = runs.findLast((r) => r.secured);
-  const audit = posture.at(-1);
-  const auditBefore = posture.findLast((r) => !r.secured);
-  const auditAfter = posture.findLast((r) => r.secured);
+  const { latest: last, before, after } = latestComparison(runs);
+  const { latest: audit, before: auditBefore, after: auditAfter } = latestComparison(posture);
+  const exposureNote = last ? "Evaluación actual · pendiente de comparar" : "Ejecuta la evaluación ofensiva";
+  const auditNote = audit ? "Auditoría actual · pendiente de comparar" : "TLS, cabeceras y cookies";
   const disabled = Boolean(busy) || !data?.enabled;
   async function run(mode: Mode) {
     if (disabled) return;
@@ -189,9 +224,7 @@ export function FairConsole() {
           [
             "Exposiciones confirmadas",
             last ? String(last.findings.length) : "—",
-            before && after
-              ? `Antes ${before.findings.length} → después ${after.findings.length}`
-              : "Ejecuta la evaluación ofensiva",
+            before && after ? `Antes ${before.findings.length} → después ${after.findings.length}` : exposureNote,
           ],
           [
             "Alertas de intentos",
@@ -203,7 +236,7 @@ export function FairConsole() {
             audit ? String(audit.findings.length) : "—",
             auditBefore && auditAfter
               ? `Antes ${auditBefore.findings.length} → después ${auditAfter.findings.length}`
-              : "TLS, cabeceras y cookies",
+              : auditNote,
           ],
           [
             "Peticiones con evidencia",
@@ -241,7 +274,10 @@ export function FairConsole() {
       <p role="status" aria-live="polite" className="min-h-5 text-muted-foreground text-sm">
         {busy
           ? "Ejecutando la comprobación solicitada…"
-          : message || "Selecciona un recorrido para comenzar. Los resultados se obtienen al ejecutar."}
+          : message ||
+            (runs.length || posture.length
+              ? "Historial de la sesión cargado. Puedes consultar las evidencias o iniciar una nueva evaluación."
+              : "Empieza con Evaluar exposición; después revisa la defensa y verifica la corrección.")}
       </p>
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="h-auto flex-wrap justify-start">
@@ -297,6 +333,7 @@ export function FairConsole() {
               <h3 className="font-semibold">
                 {last.secured ? "Resultado tras corregir" : "Hallazgos confirmados"} · ejecución {last.id}
               </h3>
+              <SeveritySummary findings={last.findings} />
               {last.findings.length === 0 ? (
                 <p className="text-sm">
                   Los dos accesos indebidos no se consiguieron en esta ejecución. Revisa las respuestas 404 y 403 en
@@ -307,12 +344,25 @@ export function FairConsole() {
                   <div className="rounded-lg border p-4" key={f.id}>
                     <p className="font-medium">
                       {f.title}
-                      <Badge variant="outline" className="ml-2">
-                        {f.severity}
-                      </Badge>
+                      <SeverityBadge value={f.severity} />
                     </p>
                     <p className="mt-2 text-muted-foreground text-sm">{f.remediation}</p>
                     <p className="mt-2 font-mono text-xs">Evidencia: {f.evidence_id}</p>
+                    <details className="mt-3">
+                      <summary className="cursor-pointer font-medium text-sm">
+                        Ver respuesta que confirma el hallazgo
+                      </summary>
+                      {last.observations
+                        .filter((o) => o.id === f.evidence_id)
+                        .map((o) => (
+                          <div key={o.id} className="mt-2">
+                            <p className="text-sm">
+                              GET {o.path} · HTTP {o.status}
+                            </p>
+                            <Capture content={o.body} digest={o.sha256} />
+                          </div>
+                        ))}
+                    </details>
                   </div>
                 ))
               )}
@@ -331,7 +381,11 @@ export function FairConsole() {
             ) : (
               last.detection.alerts.map((a) => (
                 <div className="rounded-lg border-l-4 border-l-amber-500 bg-muted/40 p-4" key={a.rule_id}>
-                  <p className="font-medium">{a.title}</p>
+                  <p className="font-medium">
+                    {a.title}
+                    <SeverityBadge value={a.severity} />
+                  </p>
+                  <p className="mt-1 text-xs">Prioridad de la alerta; no confirma por sí sola una vulnerabilidad.</p>
                   <p className="mt-1 break-all text-muted-foreground text-xs">
                     Regla: {a.rule_id} · Evidencias: {a.evidence_ids.join(", ")}
                   </p>
@@ -359,13 +413,21 @@ export function FairConsole() {
                   {audit.findings.length} hallazgos ·{" "}
                   {audit.tls_verified ? "TLS verificado con certificado local" : "HTTP sin cifrado"}
                 </p>
+                <SeveritySummary findings={audit.findings} />
                 {audit.findings.map((f) => (
                   <div className="rounded-lg border p-4" key={f.rule}>
-                    <p className="font-medium">{names[f.rule]?.[0] || f.summary}</p>
+                    <p className="font-medium">
+                      {names[f.rule]?.[0] || f.summary}
+                      <SeverityBadge value={f.severity} />
+                    </p>
                     <p className="text-muted-foreground text-sm">{names[f.rule]?.[1] || f.recommendation}</p>
                     <p className="mt-2 font-mono text-xs">
                       {f.cwe} · {f.evidence_id}
                     </p>
+                    <details className="mt-3">
+                      <summary className="cursor-pointer font-medium text-sm">Ver captura HTTP analizada</summary>
+                      <Capture content={audit.capture} digest={audit.sha256} />
+                    </details>
                   </div>
                 ))}
               </div>
@@ -414,6 +476,18 @@ export function FairConsole() {
                   Ejecución {r.id} · {r.secured ? "Después" : "Antes"} · {time(r.at)} (Lima) · {r.observations.length}{" "}
                   peticiones
                 </summary>
+                {r.findings.length > 0 && (
+                  <div className="mt-3 space-y-2">
+                    <p className="font-medium text-sm">Hallazgos en esta ejecución</p>
+                    {r.findings.map((f) => (
+                      <p key={f.id} className="text-sm">
+                        {f.title}
+                        <SeverityBadge value={f.severity} />
+                        <span className="block text-muted-foreground text-xs">Evidencia: {f.evidence_id}</span>
+                      </p>
+                    ))}
+                  </div>
+                )}
                 <div className="mt-4 space-y-2">
                   {r.observations.map((o) => (
                     <details key={o.id} className="rounded-md bg-muted/30 p-3">
@@ -443,6 +517,15 @@ export function FairConsole() {
                 <p className="mt-3 break-all text-xs">
                   GET {p.url} · {p.id}
                 </p>
+                {p.findings.map((f) => (
+                  <p key={f.rule} className="mt-2 text-sm">
+                    {names[f.rule]?.[0] || f.summary}
+                    <SeverityBadge value={f.severity} />
+                    <span className="block text-muted-foreground text-xs">
+                      {f.cwe} · {f.evidence_id}
+                    </span>
+                  </p>
+                ))}
                 <Capture content={p.capture} digest={p.sha256} />
               </details>
             ))}

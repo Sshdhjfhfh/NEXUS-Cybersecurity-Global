@@ -22,3 +22,21 @@ Se pulsaron ambos botones de descarga en la interfaz y se solicitó la exportaci
 Límites: estas cifras corresponden a casos deliberados de laboratorio. No constituyen métricas de producción, auditoría de un dominio arbitrario ni entrenamiento autónomo de una IA. La corrección habilita controles ya implementados. La memoria de la interfaz dura la sesión del servidor; los archivos archivados sobreviven al reinicio, pero no se recargan automáticamente en esa vista.
 
 Pendientes fuera del ensayo de software: grabar el video de respaldo y ensayar con el proyector, cargador y navegador de la presentación. El lanzador principal está preparado para este equipo WSL, no es un instalador universal. Ver [GUION_MARTES.md](GUION_MARTES.md).
+
+
+## Revisión adicional de severidades y experiencia de uso
+
+Después del ensayo inicial se revisó el componente y se corrigió una comparación engañosa: al iniciar otra evaluación inicial, ya no se muestra como su resultado la corrección de un ensayo anterior. Una comparación antes/después requiere que la última ejecución sea una corrección. Esto se aplica tanto a la prueba activa como a la auditoría de configuración.
+
+La consola ahora muestra severidades en español, con texto y color, y un resumen por nivel. Las alertas indican que su prioridad no confirma por sí sola una vulnerabilidad. Los hallazgos permiten desplegar su respuesta o captura HTTP directamente. El historial conserva los nombres, severidades y referencias de los hallazgos iniciales después de corregir.
+
+Resultados de las pruebas adicionales:
+
+- Tres pruebas de regresión de presentación: nueva evaluación después de una corrección, ausencia de línea base y normalización/recuento de severidades. Valores desconocidos quedan como «Sin clasificar».
+- TypeScript y Biome sin errores en los archivos revisados.
+- Pruebas Go con detector de carreras del laboratorio y del ciclo autenticado: pasan. Se añadieron aserciones de dos hallazgos activos altos, dos hallazgos de configuración medios y dos bajos, y relación de cada hallazgo activo con una respuesta exitosa capturada y exportada.
+- Las severidades proceden de las reglas del escenario. No son puntuaciones CVSS ni métricas de riesgo de yapez.net.
+
+Para repetir las pruebas de presentación: desde `web`, ejecutar `node --test scripts/test-fair-results.cjs`.
+
+**Verificación visual pendiente de esta revisión:** el navegador permitió abrir la consola y consultar el historial existente, pero la revisión automática de aprobación falló por límite de uso antes de ejecutar la nueva evaluación. No se completó un segundo ensayo visual, no se tomaron capturas nuevas y no se confirmó la descarga final. Las pruebas de código y HTTP anteriores no se presentan como sustituto de esa comprobación del navegador. El resultado de la primera revisión visual sigue documentado arriba.

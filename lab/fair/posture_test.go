@@ -18,8 +18,10 @@ func TestPostureCapturesHTTPThenVerifiedTLS(t *testing.T) {
 		t.Fatal(err)
 	}
 	rules := map[string]bool{}
+	severities := map[string]int{}
 	for _, f := range before.Findings {
 		rules[f.Rule] = true
+		severities[f.Severity]++
 		if f.EvidenceID != before.ID {
 			t.Fatal("unlinked evidence")
 		}
@@ -28,6 +30,9 @@ func TestPostureCapturesHTTPThenVerifiedTLS(t *testing.T) {
 		if !rules[r] {
 			t.Fatalf("missing rule %s", r)
 		}
+	}
+	if severities["medium"] != 2 || severities["low"] != 2 || len(before.Findings) != 4 {
+		t.Fatalf("unexpected severity distribution: %v", severities)
 	}
 	after, err := h.AuditPosture(context.Background(), true)
 	if err != nil {

@@ -32,6 +32,8 @@ def health(url):
 
 def available(port):
     with socket.socket() as sock:
+        # Allow restarting our server while closed connections are in TIME_WAIT.
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             sock.bind(('127.0.0.1', port))
             return True
@@ -103,7 +105,8 @@ def main():
         command([GO, 'build', '-o', STATE / 'nexus-server', './cmd/nexus'], cwd=ROOT, env=env)
         process = launch('backend', [STATE / 'nexus-server', '-addr', '127.0.0.1:8790', '-data', STATE / 'data', '-proxy', ''], env)
         wait_url('http://127.0.0.1:8790/api/health', 30, process)
-    if not relay_ready():
+    # The supervised bridge is opt-in; direct model profiles do not need it.
+    if env.get('NEXUS_SESSION_RELAY') == '1' and not relay_ready():
         process = launch('relay', ['/usr/bin/python3', ROOT / 'scripts/start-session-relay.py'], env)
         for _ in range(15):
             if relay_ready():
@@ -122,7 +125,7 @@ def main():
         env.pop('NEXT_EXPORT', None)
         process = launch('web', ['/usr/bin/node', ROOT / 'web/node_modules/next/dist/bin/next', 'dev', '-p', '3000', '-H', '127.0.0.1'], env, ROOT / 'web')
         wait_url('http://127.0.0.1:3000/api/health', 90, process)
-    print(json.dumps({'web':'http://127.0.0.1:3000','api':'http://127.0.0.1:8790/api/health','relay':'http://127.0.0.1:11435/v1','state':str(STATE),'database':'nexus_review (isolated, no historic tasks)'}, ensure_ascii=False), flush=True)
+    print(json.dumps({'web':'http://127.0.0.1:3000','api':'http://127.0.0.1:8790/api/health','relay':'http://127.0.0.1:11435/v1' if relay_ready() else None,'state':str(STATE),'database':'nexus_review (isolated, no historic tasks)'}, ensure_ascii=False), flush=True)
 
 
 if __name__ == '__main__':
